@@ -25,3 +25,19 @@ The PowerShell detector generated one alert after five failed logons followed by
 ![PowerShell returning to the prompt without an alert at a threshold of six](screenshots/windows-auth-threshold-six-sanitized.png)
 
 Raising the threshold to six produced zero alerts on the same dataset, as expected. The sequence contained only five failed logons before the successful logon.
+
+## SOC triage note
+
+### What triggered the alert
+
+The synthetic events show five failed logons for `lab-user` on `LAB-PC01`, followed by a successful logon one minute after the last failure. All six events recorded the same source IP, `192.0.2.12`.
+
+### How I’d investigate
+
+I’d identify the source first. For a public IP, I’d check its threat intelligence reputation. For an internal IP, I’d identify the device and compare it with the user’s normal login activity. This lab uses a [documentation IP address](https://www.rfc-editor.org/rfc/rfc5737.html).
+
+I’d review what the account accessed after the successful logon, especially sensitive systems or activity outside the user’s normal pattern. If the evidence didn’t call for immediate containment, I’d contact the user through a known channel to verify the login.
+
+### When I’d escalate
+
+If the user denied the login or I found suspicious activity afterward, I’d preserve the relevant logs and escalate as a suspected account compromise. I’d disable the account if the response playbook authorized me to do so, or request containment from the team with that authority.
