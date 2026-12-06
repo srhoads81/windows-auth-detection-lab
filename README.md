@@ -41,3 +41,9 @@ I’d review what the account accessed after the successful logon, especially se
 ### When I’d escalate
 
 If the user denied the login or I found suspicious activity afterward, I’d preserve the relevant logs and escalate as a suspected account compromise. I’d disable the account if the response playbook authorized me to do so, or request containment from the team with that authority.
+
+## Related project: live SIEM detection lab
+
+This repo's PowerShell detector proves the detection logic against a synthetic dataset, with no VM required. The next step was building the same kind of detection against a real, live environment.
+
+**[→ Splunk SIEM Lab](splunk-siem-lab/)** — a Hyper-V lab with a Splunk Enterprise server, a Windows Server 2022 target, and a Kali Linux attacker VM, where an automated SMB brute-force attack (via NetExec) generates real Windows Security events that a custom Splunk alert detects and correctly attributes to the attacking host.
