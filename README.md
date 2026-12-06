@@ -46,4 +46,4 @@ If the user denied the login or I found suspicious activity afterward, I’d pre
 
 This repo's PowerShell detector proves the detection logic against a synthetic dataset, with no VM required. The next step was building the same kind of detection against a real, live environment.
 
-**[→ Splunk SIEM Lab](splunk-siem-lab/)** — a Hyper-V lab with a Splunk Enterprise server, a Windows Server 2022 target, and a Kali Linux attacker VM, where an automated SMB brute-force attack (via NetExec) generates real Windows Security events that a custom Splunk alert detects and correctly attributes to the attacking host.
+**[→ Splunk SIEM Lab](https://github.com/srhoads81/splunk-siem-lab)** — a standalone repo: a Hyper-V lab with a Splunk Enterprise server, a Windows Server 2022 target, and a Kali Linux attacker VM, where an automated SMB brute-force attack (via NetExec) generates real Windows Security events that a custom Splunk alert detects and correctly attributes to the attacking host.
